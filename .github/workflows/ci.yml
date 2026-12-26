@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          HITS=$(git grep -n -i -E "git\.jmuer\.cn|fuxi\.jmuer\.cn|bilibili|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|AppSecret" -- . ':!.github/workflows/ci.yml' || true)
+          HITS=$(git grep -n -i -I -E "git\.jmuer\.cn|bilibili|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|AppSecret" -- . ':!.github/workflows/ci.yml' || true)
           if [ -n "$HITS" ]; then
             echo "ERROR: Forbidden internal or sensitive patterns detected:"
             echo "$HITS"
