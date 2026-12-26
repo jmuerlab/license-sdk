@@ -29,8 +29,6 @@ func main() {
     profile, _ := os.ReadFile("profile.lcp2")
     app, err := licensesdk.NewApp(
         string(profile),
-        licensesdk.WithDataDir(""),
-        licensesdk.WithEndpoint(""),
         licensesdk.WithAppMeta(licensesdk.AppMeta{AppID: "my-go-app", Version: "1.0.0"}),
     )
     if err != nil {
@@ -58,3 +56,8 @@ func main() {
     }
 }
 ```
+
+## 可选运行项说明
+
+- `LCP2.` 应用配置始终只在内存解析、不落盘；已激活客户凭证与防回拨租约默认存放在 `<可执行文件同目录>/.license`。
+- 如运行在只读容器等环境需强制零落盘，可追加 `licensesdk.WithDataDir("")`；如需强制禁用所有网络同步可追加 `licensesdk.WithEndpoint("")`。

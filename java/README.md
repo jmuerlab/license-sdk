@@ -24,8 +24,6 @@ import java.nio.file.Path;
 
 String profile = Files.readString(Path.of("profile.lcp2")).trim();
 LicenseApp.Options opts = new LicenseApp.Options(profile)
-        .disablePersistence(true)
-        .endpointOverride("")
         .appId("java-demo")
         .appVersion("1.0.0");
 
@@ -41,6 +39,8 @@ try (LicenseApp app = new LicenseApp(opts)) {
     }
 }
 ```
+
+> 默认仅在内存解析 `LCP2.` 配置，已激活凭证与租约默认保存在 `<可执行文件同目录>/.license`；只读环境可调用 `.disablePersistence(true)` 强制完全零落盘。
 
 ## 动态库加载顺序
 

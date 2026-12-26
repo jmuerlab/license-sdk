@@ -18,7 +18,7 @@ from licensesdk import LicenseApp
 
 profile = Path("profile.lcp2").read_text(encoding="utf-8").strip()
 
-with LicenseApp(profile, endpoint_override="", disable_persistence=True) as app:
+with LicenseApp(profile) as app:
     print("Device Fingerprint:", app.device_fingerprint())
     with app.verify_file("license.pem") as res:
         if not res.allowed:
@@ -28,6 +28,8 @@ with LicenseApp(profile, endpoint_override="", disable_persistence=True) as app:
         if res.delegation:
             print("OEM:", res.delegation.oem_id, "Platform Edition:", res.get_platform_str("platform_edition"))
 ```
+
+> 默认仅在内存解析 `LCP2.` 配置，已激活凭证与租约默认保存在 `<可执行文件同目录>/.license`；只读环境可传 `disable_persistence=True` 强制完全零落盘。
 
 ## 动态库发现顺序
 

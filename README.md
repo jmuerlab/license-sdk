@@ -112,7 +112,7 @@ from licensesdk import LicenseApp
 
 profile = Path("profile.lcp2").read_text(encoding="utf-8").strip()
 
-with LicenseApp(profile, endpoint_override="", disable_persistence=True) as app:
+with LicenseApp(profile) as app:
     print("Device Fingerprint:", app.device_fingerprint())
     with app.verify_file("license.pem") as res:
         if not res.allowed:
@@ -122,6 +122,8 @@ with LicenseApp(profile, endpoint_override="", disable_persistence=True) as app:
         if res.delegation:
             print("OEM:", res.delegation.oem_id, "Edition:", res.get_platform_str("platform_edition"))
 ```
+
+> 默认仅在需要持久化已激活凭证或防回拨租约时使用 `<可执行文件同目录>/.license`（`LCP2.` 应用配置本身永远只在内存解析、不落盘）；在只读容器等场景可传 `disable_persistence=True`（Go 为 `WithDataDir("")`）强制完全零落盘。
 
 ### C++17（Header-only RAII）
 
@@ -134,8 +136,6 @@ with LicenseApp(profile, endpoint_override="", disable_persistence=True) as app:
 int main() {
     license_sdk::AppOptions opts;
     opts.profile = "LCP2....";
-    opts.disable_persistence = true;
-    opts.endpoint_override = "";
 
     license_sdk::LicenseApp app(opts);
     std::cout << "Fingerprint: " << app.DeviceFingerprint() << "\n";

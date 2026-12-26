@@ -21,8 +21,7 @@ func main() {
 
 	app, err := licensesdk.NewApp(
 		strings.TrimSpace(string(profileBytes)),
-		licensesdk.WithDataDir(""),
-		licensesdk.WithEndpoint(""),
+		// 默认使用 <可执行文件同目录>/.license 保存已激活凭证与租约；只读环境可用 WithDataDir("") 强制零落盘
 		licensesdk.WithAppMeta(licensesdk.AppMeta{AppID: "go-purego-example", Version: "1.0.0"}),
 	)
 	if err != nil {
