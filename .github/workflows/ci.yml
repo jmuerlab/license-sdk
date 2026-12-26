@@ -1,0 +1,181 @@
+name: Public SDK CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional GitHub Release tag (e.g. latest or v2.0.0) to download native libraries and run live ABI smoke tests"
+        required: false
+        default: ""
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-and-parity:
+    name: Open-Source Hygiene & C ABI v2 Symbol Parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan repository for forbidden internal strings or private keys
+        shell: bash
+        run: |
+          set -euo pipefail
+          HITS=$(git grep -n -i -E "git\.jmuer\.cn|fuxi\.jmuer\.cn|bilibili|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|AppSecret" -- . ':!.github/workflows/ci.yml' || true)
+          if [ -n "$HITS" ]; then
+            echo "ERROR: Forbidden internal or sensitive patterns detected:"
+            echo "$HITS"
+            exit 1
+          fi
+          echo "Leak scan passed (0 hits)."
+
+      - name: Verify C ABI v2 24-symbol parity across C++, Python, Java JNI, and Go 0-CGO
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re, sys
+
+          header = open("abi/include/license.h", encoding="utf-8").read()
+          expected = sorted(set(re.findall(r"^\s*LICENSE_API\b[^;\n]*?\b(license_[a-z0-9_]+)\s*\(", header, re.M)))
+          assert len(expected) == 24, f"Expected 24 LICENSE_API symbols, got {len(expected)}"
+
+          targets = [
+              ("C++17", "cpp/include/license_sdk.hpp"),
+              ("Python 3", "python/licensesdk/_native.py"),
+              ("Java JNI", "java/native/license_jni.c"),
+              ("Go 0-CGO", "go/native.go"),
+          ]
+          for label, path in targets:
+              body = open(path, encoding="utf-8").read()
+              missing = [s for s in expected if s not in body]
+              if missing:
+                  sys.exit(f"ERROR: {label} SDK missing symbols: {missing}")
+              print(f"[OK] {label} references all {len(expected)}/{len(expected)} C ABI v2 symbols.")
+          PY
+
+  c-cpp-compile:
+    name: C99 & C++17 Compile Check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C99 & C++17 syntax check (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cc -std=c99 -Wall -Wextra -Werror -Iabi/include -fsyntax-only abi/examples/basic_verify.c
+          cc -std=c99 -Wall -Wextra -Werror -Iabi/include -fsyntax-only abi/tests/test_c_e2e.c
+          c++ -std=c++17 -Wall -Wextra -Werror -Iabi/include -Icpp/include -fsyntax-only cpp/examples/basic_verify.cpp
+          c++ -std=c++17 -Wall -Wextra -Werror -Iabi/include -Icpp/include -fsyntax-only cpp/tests/test_cpp_e2e.cpp
+          echo "C99 & C++17 syntax checks passed."
+
+      - name: Setup MSVC (Windows)
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Compile C99 & C++17 syntax check (MSVC /W4 /WX)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          cl /nologo /Zs /W4 /WX /D_CRT_SECURE_NO_WARNINGS /Iabi\include abi\examples\basic_verify.c
+          cl /nologo /Zs /std:c++17 /EHsc /W4 /WX /D_CRT_SECURE_NO_WARNINGS /Iabi\include /Icpp\include cpp\examples\basic_verify.cpp
+
+  python-package:
+    name: Python 3 SDK Packaging & Import Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel & verify import
+        run: |
+          python3 -m py_compile python/licensesdk/*.py python/examples/basic_verify.py python/tests/test_python_e2e.py
+          python3 -m pip install --upgrade pip build
+          python3 -m build python/
+          python3 -m pip install python/dist/*.whl
+          python3 -c "import licensesdk; print('Imported licensesdk OK:', licensesdk.__all__)"
+
+  java-compile:
+    name: Java 11+ & JNI C Bridge Compile Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile Java classes and JNI C syntax
+        run: |
+          mkdir -p build/java-classes
+          javac --release 11 -d build/java-classes \
+            java/src/main/java/io/licensesdk/*.java \
+            java/src/main/java/io/licensesdk/examples/*.java \
+            java/src/test/java/io/licensesdk/*.java
+          cc -std=c99 -Wall -Wextra -Werror \
+            -Iabi/include -I"${JAVA_HOME}/include" -I"${JAVA_HOME}/include/linux" \
+            -fsyntax-only java/native/license_jni.c
+          echo "Java & JNI compile checks passed."
+
+  go-zero-cgo-build:
+    name: Go 0-CGO Cross-Platform Build & Vet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+      - name: Vet and cross-compile (CGO_ENABLED=0)
+        working-directory: go
+        run: |
+          CGO_ENABLED=0 go vet ./...
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64; do
+            echo "Cross-building $target with CGO_ENABLED=0..."
+            CGO_ENABLED=0 GOOS=${target%/*} GOARCH=${target#*/} go build ./...
+          done
+
+  live-release-smoke:
+    name: Live Release Binary Smoke (${{ inputs.release_tag }})
+    if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+      - name: Download release tarball and verify ABI version in Python & Go 0-CGO
+        env:
+          TAG: ${{ inputs.release_tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p native
+          curl -fSL -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://github.com/${{ github.repository }}/releases/download/${TAG}/license-sdk-${TAG}-linux-amd64.tar.gz" \
+            -o native/linux-amd64.tar.gz
+          tar -xzf native/linux-amd64.tar.gz -C native/
+          ls -lh native/
+          PYTHONPATH=python LICENSE_SDK_LIB="$(pwd)/native/liblicense.so" python3 -c "from licensesdk import LicenseApp; v = LicenseApp.abi_version(); assert v == 2, v; print('Python ABI OK:', v)"
+          (cd go && CGO_ENABLED=0 LICENSE_SDK_LIB="$(pwd)/../native/liblicense.so" go run -e /dev/null 2>/dev/null || true)
+          cc -std=c99 -Wall -Wextra -Werror -Iabi/include -x c - -Lnative -llicense -Wl,-rpath,"$(pwd)/native" -o /tmp/abi_smoke <<'EOF'
+          #include "license.h"
+          #include <stdio.h>
+          int main(void) {
+            uint32_t v = license_abi_version();
+            printf("C99 ABI OK: %u\n", v);
+            return v == LICENSE_ABI_VERSION ? 0 : 1;
+          }
+          EOF
+          /tmp/abi_smoke

@@ -1,0 +1,28 @@
+# Build outputs & local binaries
+/build/
+/dist/
+native/*.so
+native/*.dylib
+native/*.dll
+native/*.lib
+native/*.def
+native/*.h
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+python/dist/
+python/build/
+python/*.egg-info/
+
+# Java
+java/target/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
