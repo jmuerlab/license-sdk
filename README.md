@@ -1,9 +1,18 @@
-# JmuerLab License SDK — 伏犀云商业软件授权客户端 SDK
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/brand/icons/logo-horizontal-dark.svg" />
+    <img alt="FUXI LICENSE — 伏犀云商业软件授权客户端 SDK" src="./docs/brand/icons/logo-horizontal-light.svg" width="520" />
+  </picture>
+</p>
 
-[![C ABI](https://img.shields.io/badge/C%20ABI-v2%20%2824%20Symbols%29-blue)](#支持语言矩阵)
-[![Wrapper License](https://img.shields.io/badge/SDK%20Wrappers-MIT-green)](./LICENSE)
-[![Console](https://img.shields.io/badge/控制台-伏犀云%20Fuxi%20Cloud-1677FF)](https://fuxi.jmuer.cn/#/licensecenter/overview)
-[![Releases](https://img.shields.io/github/v/release/jmuerlab/license-sdk?include_prereleases&label=Native%20Binaries)](https://github.com/jmuerlab/license-sdk/releases)
+<p align="center">
+  <a href="#支持语言矩阵"><img alt="C ABI v2" src="https://img.shields.io/badge/C%20ABI-v2%20%2824%20Symbols%29-2574FF" /></a>
+  <a href="./LICENSE"><img alt="SDK Wrappers MIT" src="https://img.shields.io/badge/SDK%20Wrappers-MIT-10B981" /></a>
+  <a href="https://fuxi.jmuer.cn/#/licensecenter/overview"><img alt="伏犀云控制台" src="https://img.shields.io/badge/控制台-伏犀云%20Fuxi%20Cloud-0EA5E9" /></a>
+  <a href="https://github.com/jmuerlab/license-sdk/releases"><img alt="Native Binaries" src="https://img.shields.io/github/v/release/jmuerlab/license-sdk?include_prereleases&label=Native%20Binaries&color=0F172A" /></a>
+</p>
+
+# FUXI LICENSE SDK — 伏犀云商业软件授权客户端 SDK
 
 **[伏犀云 · 授权中心（Fuxi License Center）](https://fuxi.jmuer.cn/#/licensecenter/overview)** 是面向工业软件、设备上位机、边缘网关、AI 本地应用与私有化企业软件的一站式商业授权管理平台。
 

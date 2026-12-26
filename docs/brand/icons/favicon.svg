@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <title>FUXI LICENSE Favicon — Luminous Trust Shield Key L (16–32px Optimized)</title>
+  <defs>
+    <linearGradient id="lf-bg" x1="1" y1="1" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#F4F9FF"/>
+      <stop offset="100%" stop-color="#E6F2FF"/>
+    </linearGradient>
+    <linearGradient id="lf-shield" x1="7" y1="5" x2="25" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2574FF"/>
+      <stop offset="50%" stop-color="#389BFF"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="url(#lf-bg)" stroke="#93C5FD" stroke-width="1.5"/>
+  <!-- Bold Trust Shield -->
+  <path d="M 16 5.6 C 19.2 5.6 22.4 6.5 24.1 7.4 C 24.7 7.7 25.1 8.3 25.1 9.1 L 25.1 16.4 C 25.1 21.4 21.3 24.9 16.6 26.8 C 16.2 27.0 15.8 27.0 15.4 26.8 C 10.7 24.9 6.9 21.4 6.9 16.4 L 6.9 9.1 C 6.9 8.3 7.3 7.7 7.9 7.4 C 9.6 6.5 12.8 5.6 16 5.6 Z" fill="url(#lf-shield)"/>
+  <!-- Bold White Key-L -->
+  <circle cx="15.0" cy="12.6" r="2.7" stroke="#FFFFFF" stroke-width="2.0"/>
+  <path d="M 15.0 15.2 V 21.4 H 19.8 M 15.0 18.4 H 18.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Emerald Verified Core -->
+  <circle cx="23.6" cy="8.4" r="3.0" fill="#2DD4BF" stroke="#FFFFFF" stroke-width="0.9"/>
+</svg>

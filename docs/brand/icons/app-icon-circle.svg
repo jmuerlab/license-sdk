@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>FUXI LICENSE Social &amp; Org Avatar — Circular Mark (C1)</title>
+  <defs>
+    <filter id="lic-circ-tile-shadow" x="14" y="14" width="484" height="492" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#2574FF" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="lic-circ-tile-bg" x1="34" y1="34" x2="478" y2="478" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#F4F9FF"/>
+      <stop offset="100%" stop-color="#E6F2FF"/>
+    </linearGradient>
+    <linearGradient id="lic-circ-shield" x1="134" y1="110" x2="378" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2574FF"/>
+      <stop offset="40%" stop-color="#389BFF"/>
+      <stop offset="76%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="lic-circ-sheen" cx="30%" cy="24%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lic-circ-mint" x1="320" y1="108" x2="402" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="48%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="lic-circ-mark-shadow" x="86" y="76" width="340" height="360" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#2574FF" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="253" fill="url(#lic-circ-tile-bg)" stroke="#BFDBFE" stroke-width="6"/>
+  <circle cx="256" cy="256" r="247" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.5"/>
+  <g transform="translate(256 256) scale(0.86) translate(-256 -256)">
+    <g filter="url(#lic-circ-mark-shadow)">
+      <!-- Cryptographic Trust Shield (Fuxi-Synced Luminous Sky-to-Cyan Spectrum) -->
+      <path d="M 256 110 C 298 110 340 121 364 132 C 373 136 378 144 378 154 L 378 256 C 378 325 326 373 264 399 C 259 401.2 253 401.2 248 399 C 186 373 134 325 134 256 L 134 154 C 134 144 139 136 148 132 C 172 121 214 110 256 110 Z" fill="url(#lic-circ-shield)"/>
+      <path d="M 256 110 C 298 110 340 121 364 132 C 373 136 378 144 378 154 L 378 256 C 378 325 326 373 264 399 C 259 401.2 253 401.2 248 399 C 186 373 134 325 134 256 L 134 154 C 134 144 139 136 148 132 C 172 121 214 110 256 110 Z" fill="url(#lic-circ-sheen)"/>
+      <path d="M 256 125 C 293 125 330 135 352 145 C 359 148 363 154 363 162 L 363 255 C 363 315 317 359 262 383 C 258 384.8 254 384.8 250 383 C 195 359 149 315 149 255 L 149 162 C 149 154 153 148 160 145 C 182 135 219 125 256 125 Z" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="2.5"/>
+      <!-- Pure White Cryptographic Key forming Geometric L inside Shield -->
+      <path fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF" d="M 238 162 A 40 40 0 1 1 237.99 162 Z M 238 184 A 18 18 0 1 0 238.01 184 Z"/>
+      <path fill="#FFFFFF" d="M 222 230 H 254 V 264 H 283 C 290.2 264 296 269.8 296 277 C 296 284.2 290.2 290 283 290 H 254 V 306 H 302 C 309.7 306 316 312.3 316 320 C 316 327.7 309.7 334 302 334 H 236 C 228.3 334 222 327.7 222 320 Z"/>
+    </g>
+    <!-- Signature Top-Right Mint-Emerald Verified Trust Core -->
+    <circle cx="362" cy="148" r="50" fill="#2DD4BF" fill-opacity="0.20"/>
+    <circle cx="362" cy="148" r="36" fill="url(#lic-circ-mint)" stroke="#FFFFFF" stroke-width="5.2"/>
+    <circle cx="351" cy="137" r="8.8" fill="#FFFFFF" fill-opacity="0.65"/>
+  </g>
+</svg>

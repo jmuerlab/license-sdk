@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" fill="none">
+  <title>FUXI LICENSE — Stacked Lockup (Dark · C1 Trust Shield Key L)</title>
+  <defs>
+    <filter id="lic-sd-tile-shadow" x="14" y="14" width="484" height="492" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#2574FF" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="lic-sd-tile-bg" x1="34" y1="34" x2="478" y2="478" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#F4F9FF"/>
+      <stop offset="100%" stop-color="#E6F2FF"/>
+    </linearGradient>
+    <linearGradient id="lic-sd-shield" x1="134" y1="110" x2="378" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2574FF"/>
+      <stop offset="40%" stop-color="#389BFF"/>
+      <stop offset="76%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="lic-sd-sheen" cx="30%" cy="24%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lic-sd-mint" x1="320" y1="108" x2="402" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="48%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="lic-sd-mark-shadow" x="86" y="76" width="340" height="360" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#2574FF" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g transform="translate(160 28) scale(0.46875)">
+    <rect x="34" y="34" width="444" height="444" rx="96" fill="url(#lic-sd-tile-bg)" stroke="#BFDBFE" stroke-width="3.2" filter="url(#lic-sd-tile-shadow)"/>
+    <rect x="37" y="37" width="438" height="438" rx="93" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="1.6"/>
+    <g filter="url(#lic-sd-mark-shadow)">
+      <!-- Cryptographic Trust Shield (Fuxi-Synced Luminous Sky-to-Cyan Spectrum) -->
+      <path d="M 256 110 C 298 110 340 121 364 132 C 373 136 378 144 378 154 L 378 256 C 378 325 326 373 264 399 C 259 401.2 253 401.2 248 399 C 186 373 134 325 134 256 L 134 154 C 134 144 139 136 148 132 C 172 121 214 110 256 110 Z" fill="url(#lic-sd-shield)"/>
+      <path d="M 256 110 C 298 110 340 121 364 132 C 373 136 378 144 378 154 L 378 256 C 378 325 326 373 264 399 C 259 401.2 253 401.2 248 399 C 186 373 134 325 134 256 L 134 154 C 134 144 139 136 148 132 C 172 121 214 110 256 110 Z" fill="url(#lic-sd-sheen)"/>
+      <path d="M 256 125 C 293 125 330 135 352 145 C 359 148 363 154 363 162 L 363 255 C 363 315 317 359 262 383 C 258 384.8 254 384.8 250 383 C 195 359 149 315 149 255 L 149 162 C 149 154 153 148 160 145 C 182 135 219 125 256 125 Z" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="2.5"/>
+      <!-- Pure White Cryptographic Key forming Geometric L inside Shield -->
+      <path fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF" d="M 238 162 A 40 40 0 1 1 237.99 162 Z M 238 184 A 18 18 0 1 0 238.01 184 Z"/>
+      <path fill="#FFFFFF" d="M 222 230 H 254 V 264 H 283 C 290.2 264 296 269.8 296 277 C 296 284.2 290.2 290 283 290 H 254 V 306 H 302 C 309.7 306 316 312.3 316 320 C 316 327.7 309.7 334 302 334 H 236 C 228.3 334 222 327.7 222 320 Z"/>
+    </g>
+    <!-- Signature Top-Right Mint-Emerald Verified Trust Core -->
+    <circle cx="362" cy="148" r="50" fill="#2DD4BF" fill-opacity="0.20"/>
+    <circle cx="362" cy="148" r="36" fill="url(#lic-sd-mint)" stroke="#FFFFFF" stroke-width="5.0"/>
+    <circle cx="351" cy="137" r="8.8" fill="#FFFFFF" fill-opacity="0.65"/>
+  </g>
+  <g transform="translate(87.5 310.0) scale(0.5600)" fill="#F8FAFC">
+    <path d="M 0 0 H 48 V 12.5 H 13.5 V 30.5 H 42.5 V 43 H 13.5 V 72 H 0 Z"/>
+    <g transform="translate(61.0 0)"><path d="M 0 0 H 13.5 V 44.5 C 13.5 55.2 19.6 60.7 29 60.7 C 38.4 60.7 44.5 55.2 44.5 44.5 V 0 H 58 V 45.5 C 58 63.5 46.8 73.5 29 73.5 C 11.2 73.5 0 63.5 0 45.5 Z"/></g>
+    <g transform="translate(132.0 0)"><path d="M 0 0 H 15.2 L 29 24.8 L 42.8 0 H 58 L 36.8 35.5 L 59 72 H 43.6 L 29 46.4 L 14.4 72 H -1 L 21.2 35.5 Z"/></g>
+    <g transform="translate(203.0 0)"><path d="M 0 0 H 13.5 V 72 H 0 Z"/></g>
+  </g>
+  <rect x="228.8" y="313" width="2.5" height="36" rx="1.25" fill="#334155"/>
+  <g transform="translate(251.3 310.0) scale(0.5600)" fill="#38BDF8">
+    <path d="M 0 0 H 13.5 V 59.5 H 46 V 72 H 0 Z"/>
+    <g transform="translate(57.5 0)"><path d="M 0 0 H 13.5 V 72 H 0 Z"/></g>
+    <g transform="translate(82.5 0)"><path d="M 32 -1.5 C 45.2 -1.5 54.4 4.8 58.6 16 L 45.6 21.4 C 43 14.8 38.2 11.3 31.8 11.3 C 20.5 11.3 13.8 19.8 13.8 36 C 13.8 52.2 20.5 60.7 31.8 60.7 C 38.4 60.7 43.4 57 46 50.2 L 58.8 55.6 C 54.4 67 45.2 73.5 32 73.5 C 12 73.5 0 60.8 0 36 C 0 11.2 12 -1.5 32 -1.5 Z"/></g>
+    <g transform="translate(153.0 0)"><path d="M 0 0 H 48 V 12.5 H 13.5 V 29.5 H 43.5 V 42 H 13.5 V 59.5 H 48.5 V 72 H 0 Z"/></g>
+    <g transform="translate(213.0 0)"><path d="M 0 0 H 13.5 L 43 46 V 0 H 56 V 72 H 42.5 L 13 26 V 72 H 0 Z"/></g>
+    <g transform="translate(280.5 0)"><path d="M 28.5 -1.5 C 40.8 -1.5 49.5 4.2 53.2 13.8 L 40.6 19.2 C 38.4 13.8 34 11 27.6 11 C 20.6 11 16 14.4 16 19.8 C 16 25 19.8 27.6 28.4 29.5 L 34.4 30.8 C 47.6 33.6 54.5 40.2 54.5 51.6 C 54.5 65.2 44 73.5 27.4 73.5 C 13.2 73.5 3.6 66.8 0 55.5 L 12.8 50.2 C 15.2 57.2 20.2 60.8 27.8 60.8 C 35.6 60.8 40.6 57.4 40.6 52.0 C 40.6 46.8 36.8 44.2 28.2 42.3 L 22.2 41.0 C 9.6 38.2 2.4 31.6 2.4 20.4 C 2.4 7.2 13.0 -1.5 28.5 -1.5 Z"/></g>
+    <g transform="translate(346.5 0)"><path d="M 0 0 H 48 V 12.5 H 13.5 V 29.5 H 43.5 V 42 H 13.5 V 59.5 H 48.5 V 72 H 0 Z"/></g>
+  </g>
+  <text x="280" y="394" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="4.8">COMMERCIAL LICENSE SDK</text>
+</svg>

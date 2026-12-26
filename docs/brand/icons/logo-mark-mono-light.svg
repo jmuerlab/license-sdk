@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>FUXI LICENSE Brand Mark — Monochrome Light (True Transparent Cutout)</title>
+  <g fill="#FFFFFF">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="
+      M 256 110 C 298 110 340 121 364 132 C 373 136 378 144 378 154 L 378 256 C 378 325 326 373 264 399 C 259 401.2 253 401.2 248 399 C 186 373 134 325 134 256 L 134 154 C 134 144 139 136 148 132 C 172 121 214 110 256 110 Z
+      M 222 238.66 A 40 40 0 1 1 254 238.66 L 254 264 H 283 C 290.2 264 296 269.8 296 277 C 296 284.2 290.2 290 283 290 H 254 V 306 H 302 C 309.7 306 316 312.3 316 320 C 316 327.7 309.7 334 302 334 H 236 C 228.3 334 222 327.7 222 320 Z
+      M 358 124 A 24 24 0 1 0 358 172 A 24 24 0 1 0 358 124 Z
+    "/>
+    <circle cx="238" cy="202" r="18"/>
+  </g>
+</svg>
